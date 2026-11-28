@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa del cantón de Jiménez</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    #mapa { height: 100%; background: #f4f1e8; }
+  </style>
+</head>
+<body>
+  <div id="mapa"></div>
+  <script>
+    // Límites aproximados del cantón (sur-oeste, nor-este) en WGS84
+    var limites = L.latLngBounds([9.68, -83.80], [9.96, -83.58]);
+
+    var mapa = L.map('mapa', {
+      center: [9.82, -83.69],
+      zoom: 12,
+      minZoom: 10,
+      maxZoom: 16,
+      maxBounds: limites.pad(0.25),
+      maxBoundsViscosity: 0.8
+    });
+
+    // Teselas exportadas desde TileMill (esquema XYZ). 
+    L.tileLayer('teselas/{z}/{x}/{y}.png', {
+      minZoom: 10,
+      maxZoom: 16,
+      bounds: limites,
+      tms: false,
+      attribution: 'Cantón de Jiménez · datos: OpenStreetMap, capas del curso, hitos IGN'
+    }).addTo(mapa);
+
+    L.control.scale({ imperial: false }).addTo(mapa);
+  </script>
+</body>
+</html>
